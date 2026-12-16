@@ -1,0 +1,20 @@
+# ==============================================================================
+# Final Year Project: Network Intrusion Detection Signatures
+# Format: action proto src_ip src_port -> dst_ip dst_port (options)
+# ==============================================================================
+
+# --- WEB APPLICATION ATTACKS ---
+alert tcp any any -> any 80 (msg:"Web Attack: SQL Injection - UNION SELECT Detected"; content:"UNION SELECT"; sid:1000001; rev:1;)
+alert tcp any any -> any 80 (msg:"Web Attack: SQL Injection - Boolean Based Auth Bypass"; content:"' OR '1'='1"; sid:1000002; rev:1;)
+alert tcp any any -> any 80 (msg:"Web Attack: Cross-Site Scripting (XSS) Tag Detected"; content:"<script>"; sid:1000003; rev:1;)
+alert tcp any any -> any 80 (msg:"Web Attack: Directory Traversal (etc/passwd)"; content:"/etc/passwd"; sid:1000004; rev:1;)
+alert tcp any any -> any 8080 (msg:"Web Attack: Directory Traversal Path Dot-Dot-Slash"; content:"../../"; sid:1000005; rev:1;)
+
+# --- RECONNAISSANCE & SCANNING ---
+alert tcp any any -> any any (msg:"Reconnaissance: Nmap Scripting Engine User-Agent"; content:"Nmap Scripting Engine"; sid:1000006; rev:1;)
+alert tcp any any -> any any (msg:"Reconnaissance: Nikto Web Scanner Detected"; content:"Nikto"; sid:1000007; rev:1;)
+
+# --- PROTOCOL & MALICIOUS ACTIVITY ---
+alert icmp any any -> any any (msg:"Protocol Anomaly: ICMP Echo Request (Ping)"; sid:1000008; rev:1;)
+alert tcp any any -> any 21 (msg:"Suspicious: FTP Root Login Attempt"; content:"USER root"; sid:1000009; rev:1;)
+alert tcp any any -> any 23 (msg:"Insecure Protocol: Telnet Connection Established"; sid:1000010; rev:1;)
